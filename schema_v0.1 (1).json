@@ -1,0 +1,495 @@
+{
+  "dataset_name": "Anonymous Global AI ROI Dataset",
+  "version": "0.1",
+  "release_date": "2026-12-27",
+  "status": "v0.1 schema and skeleton template (0 respondent rows)",
+  "licence": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+  "attribution": "Orchid Labs Ltd and Athena AI Risk",
+  "anonymisation_protocol": {
+    "code_format": "AGAR-XXXX-XXXX-XXXX",
+    "code_method": "Random self-held organisation code only (no lookup table, no personal identifiers, no IP logging)",
+    "banding_rule": "Broad headcount and turnover bands locked to prevent SME and charity re-identification"
+  },
+  "pooling_and_channel_rules": {
+    "record_type_values": [
+      "actual_realised",
+      "prospective_estimate"
+    ],
+    "source_channel_values": [
+      "direct_form",
+      "calculator_donation"
+    ],
+    "rule": "Prospective pre-spend estimates (record_type=prospective_estimate, including AI ROI Reality Check calculator donations) and actual realised submissions (record_type=actual_realised, designed for annual or quarterly updates taking approximately 8 to 12 minutes) must never be pooled in published summary tables."
+  },
+  "column_count": 52,
+  "fields": [
+    {
+      "field_id": "S1",
+      "section": "Section S: Anonymous longitudinal identifier",
+      "column": "anon_org_code",
+      "question": "Your anonymous organisation code. If this is your first submission, create a code using the instructions below and save it somewhere safe. If you are sending an annual update, enter the same code again.",
+      "answer_type_and_options": "Short code field restricted by pattern to the issued format, for example AGAR-XXXX-XXXX-XXXX (letters and digits only). Rex: set a validation pattern so names or emails cannot be entered.",
+      "required": "Yes",
+      "source_or_mapping": "Gasim company_id (anonymous identifier)"
+    },
+    {
+      "field_id": "S2",
+      "section": "Section S: Anonymous longitudinal identifier",
+      "column": "submission_type",
+      "question": "Is this your first submission or an annual update?",
+      "answer_type_and_options": "Single choice: First submission; Annual update",
+      "required": "Yes",
+      "source_or_mapping": "Longitudinal design"
+    },
+    {
+      "field_id": "S3",
+      "section": "Section S: Anonymous longitudinal identifier",
+      "column": "investment_year_index",
+      "question": "Which year of your AI investment are you reporting?",
+      "answer_type_and_options": "Single choice: Before go-live (Year 0); Year 1; Year 2; Year 3; Year 4; Year 5 or later; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Athena template 4-year Investment-to-Harvest view"
+    },
+    {
+      "field_id": "S4",
+      "section": "Section S: Anonymous longitudinal identifier",
+      "column": "code_saved_confirmed",
+      "question": "I have saved my anonymous code and understand it cannot be recovered, because no lookup table is kept.",
+      "answer_type_and_options": "Tick box",
+      "required": "Yes",
+      "source_or_mapping": "Anonymisation protocol"
+    },
+    {
+      "field_id": "S5",
+      "section": "Section S: Anonymous longitudinal identifier",
+      "column": "record_type",
+      "question": "Is this submission an actual completed period or a prospective pre-spend estimate?",
+      "answer_type_and_options": "Single choice: Actual realised (completed period); Prospective estimate (before spending). Stored codes: actual_realised; prospective_estimate. On the direct form the respondent chooses. Donations from the calculator arrive pre-set to Prospective estimate (before spending) through record_type=prospective_estimate.",
+      "required": "Yes",
+      "source_or_mapping": "v2 calculator donation design. Keeps pre-spend calculator estimates separate from realised annual outcomes and enables a future comparison of expected ROI with realised ROI."
+    },
+    {
+      "field_id": "S6",
+      "section": "Section S: Anonymous longitudinal identifier",
+      "column": "source_channel",
+      "question": "Not shown to the respondent. Records how the submission arrived.",
+      "answer_type_and_options": "Hidden field, set automatically: Direct repository form (stored code direct_form, the default); AI ROI Reality Check calculator donation (stored code calculator_donation, set by URL parameter source_channel=calculator_donation when the respondent arrives from the calculator button). Carries no personal data.",
+      "required": "Set by system",
+      "source_or_mapping": "v2 calculator donation design"
+    },
+    {
+      "field_id": "A1",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "currency",
+      "question": "Reporting currency",
+      "answer_type_and_options": "Single choice: GBP; USD; EUR; Other currency (bands read as local currency)",
+      "required": "Yes",
+      "source_or_mapping": "Athena template currency choice"
+    },
+    {
+      "field_id": "A2",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "country",
+      "question": "Country or territory where the organisation is based",
+      "answer_type_and_options": "Dropdown of countries and territories; Prefer not to say",
+      "required": "Yes",
+      "source_or_mapping": "country (official dataset and Gasim)"
+    },
+    {
+      "field_id": "A3",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "reporting_year",
+      "question": "Reporting year (the financial year these answers cover)",
+      "answer_type_and_options": "Dropdown: 2025; 2026; 2027; and later years added annually",
+      "required": "Yes",
+      "source_or_mapping": "year_or_period; Gasim year"
+    },
+    {
+      "field_id": "A4",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "organisation_type",
+      "question": "Organisation type",
+      "answer_type_and_options": "Single choice: Sole trader or non-employing business; SME or small business; Large enterprise; Charity or non-profit; Public sector body; Other",
+      "required": "Yes",
+      "source_or_mapping": "Athena template organisation type; preprint SME and charity focus"
+    },
+    {
+      "field_id": "A5",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "headcount_band",
+      "question": "Headcount band",
+      "answer_type_and_options": "Single choice: 0 to 9; 10 to 49; 50 to 249; 250 or more; Prefer not to say",
+      "required": "Yes",
+      "source_or_mapping": "size_class (Eurostat, OECD, DBIST, BTOS bands merged into broad bands)"
+    },
+    {
+      "field_id": "A6",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "turnover_income_band",
+      "question": "Annual turnover, revenue or income band (in your reporting currency)",
+      "answer_type_and_options": "Single choice: Under 500,000; 500,000 to under 1 million; 1 million to under 15 million; 15 million to 54 million; Over 54 million; Prefer not to say",
+      "required": "Yes",
+      "source_or_mapping": "Preprint Table 1 thresholds (Companies Act 2006 and Charities SORP 2026), broadened"
+    },
+    {
+      "field_id": "A7",
+      "section": "Section A: Organisation profile (banded)",
+      "column": "sector",
+      "question": "Sector or industry",
+      "answer_type_and_options": "Dropdown, broad sectors: Agriculture, forestry and fishing; Mining and energy; Manufacturing; Construction; Wholesale and retail; Transport and storage; Accommodation and food; Information and communication or technology; Finance and insurance; Real estate; Professional, scientific and technical; Administrative and support; Education; Health and social care; Arts, entertainment and recreation; Other services; Prefer not to say",
+      "required": "Yes",
+      "source_or_mapping": "breakdown_value sectors; Gasim industry"
+    },
+    {
+      "field_id": "B1",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "ai_use_status",
+      "question": "Does your organisation currently use AI?",
+      "answer_type_and_options": "Single choice: Yes; No, but planning to; No, and not planning to; Used AI before but stopped; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Official adoption metrics; abandonment gap"
+    },
+    {
+      "field_id": "B2",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "ai_extent_of_use",
+      "question": "To what extent does your organisation use AI in its operations?",
+      "answer_type_and_options": "Single choice: Used extensively; Used on a limited basis; Used only for testing or pilots; Not currently used; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "ONS BICS extent of use; Gasim ai_adoption_level"
+    },
+    {
+      "field_id": "B3",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "ai_maturity_band",
+      "question": "How would you rate your organisation's AI maturity, from 1 (just starting) to 10 (fully embedded)?",
+      "answer_type_and_options": "Single choice, banded: 1 to 2; 3 to 4; 5 to 6; 7 to 8; 9 to 10; Not sure",
+      "required": "No",
+      "source_or_mapping": "Gasim ai_maturity_score"
+    },
+    {
+      "field_id": "B4",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "roadmap_stage",
+      "question": "Where is your organisation on the AI Adoption Roadmap?",
+      "answer_type_and_options": "Single choice: Stage 1, Before the decision; Stage 2, The pilot; Stage 3, Adoption; Stage 4, Avoiding a deep, long dip; Stage 5, Harvesting; Not applicable",
+      "required": "Yes",
+      "source_or_mapping": "Five Follow the Money, Honey stages (Athena template)"
+    },
+    {
+      "field_id": "B5",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "deployment_count_band",
+      "question": "How many AI deployments or tools are running in your organisation at the same time?",
+      "answer_type_and_options": "Single choice: None; 1; 2 to 3; 4 to 9; 10 to 29; 30 or more; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Gasim deployment_count; Athena multi-deployment stacking check"
+    },
+    {
+      "field_id": "B6",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "business_functions",
+      "question": "In which business functions does your organisation use AI?",
+      "answer_type_and_options": "Multiple choice: Production of goods; Provision of services, products or merchandise; Strategy and business development; Finance and accounting; Sales and marketing; Customer service; Research and development; Information technology; Human resources; Public relations and communication; Management and administration; Sourcing, supply chains and purchasing; Quality management and control; Distribution; Legal and compliance; None",
+      "required": "No",
+      "source_or_mapping": "US BTOS AI Supplement 2026 business functions"
+    },
+    {
+      "field_id": "B7",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "headcount_impact",
+      "question": "How did AI affect your organisation's overall workforce headcount in the reporting year?",
+      "answer_type_and_options": "Single choice: Increased headcount; No change; Reduced headcount; Not sure; Not applicable",
+      "required": "Yes",
+      "source_or_mapping": "ONS BICS headcount impact; BTOS employment effect"
+    },
+    {
+      "field_id": "B8",
+      "section": "Section B: AI adoption, stage and maturity",
+      "column": "non_adoption_reasons",
+      "question": "If your organisation does not use AI, or adoption was delayed, what were the main reasons?",
+      "answer_type_and_options": "Multiple choice: Cost or too expensive; Lack of access to finance; Lack of skills, expertise or knowledge; No identified use case; Technical integration or scalability challenges; Security, privacy or data protection concerns; Concerns about bias or accuracy; Uncertainty about regulations or standards; Lack of required data; AI not mature enough; Previous or current use did not meet expectations; AI not applicable to this organisation; Other reason (no text); Not sure",
+      "required": "No",
+      "source_or_mapping": "ONS BICS prevented or delayed factors; BTOS reasons for not planning AI"
+    },
+    {
+      "field_id": "C1",
+      "section": "Section C: Direct AI spend and investment",
+      "column": "ai_investment_band",
+      "question": "Total AI investment in the reporting year, including direct and below-the-waterline costs",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "Yes",
+      "source_or_mapping": "Gasim ai_investment_usd; ONS BICS AI investment bands"
+    },
+    {
+      "field_id": "C2",
+      "section": "Section C: Direct AI spend and investment",
+      "column": "cost_software_band",
+      "question": "Software licences or subscriptions",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template ongoing costs"
+    },
+    {
+      "field_id": "C3",
+      "section": "Section C: Direct AI spend and investment",
+      "column": "cost_api_compute_band",
+      "question": "API, token, inference or compute usage",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template ongoing costs"
+    },
+    {
+      "field_id": "C4",
+      "section": "Section C: Direct AI spend and investment",
+      "column": "cost_cloud_band",
+      "question": "Cloud hosting and infrastructure",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template ongoing costs"
+    },
+    {
+      "field_id": "C5",
+      "section": "Section C: Direct AI spend and investment",
+      "column": "cost_vendors_band",
+      "question": "External vendors or consultants for AI",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "BTOS changes made to use AI (vendors or consulting)"
+    },
+    {
+      "field_id": "D1",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "cost_data_band",
+      "question": "Data preparation, cleaning and ongoing data upkeep",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template setup and ongoing costs"
+    },
+    {
+      "field_id": "D2",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "cost_integration_band",
+      "question": "System integration and workflow redesign",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template setup costs"
+    },
+    {
+      "field_id": "D3",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "cost_training_band",
+      "question": "Staff training, change management and refreshers",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template setup and ongoing costs"
+    },
+    {
+      "field_id": "D4",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "cost_review_rework_band",
+      "question": "Human-in-the-loop review, rework and correcting AI outputs",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template HITL review; error or rework cost"
+    },
+    {
+      "field_id": "D5",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "cost_governance_band",
+      "question": "Governance, oversight, monitoring, security, privacy and legal review, and model drift monitoring",
+      "answer_type_and_options": "Single choice: No spend; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not sure; Prefer not to say",
+      "required": "No",
+      "source_or_mapping": "Athena template governance and security costs"
+    },
+    {
+      "field_id": "D6",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "training_hours_band",
+      "question": "Approximate employee AI training hours in the reporting year (all staff combined)",
+      "answer_type_and_options": "Single choice: None; 1 to 49; 50 to 199; 200 to 499; 500 or more; Not sure",
+      "required": "No",
+      "source_or_mapping": "Gasim employee_ai_training_hours"
+    },
+    {
+      "field_id": "D7",
+      "section": "Section D: Below-the-waterline (hidden) costs",
+      "column": "hidden_costs_counted",
+      "question": "Before this form, did your organisation count these below-the-waterline costs in its AI budget?",
+      "answer_type_and_options": "Single choice: Yes, in full; Partly; No; Not sure",
+      "required": "No",
+      "source_or_mapping": "Preprint hidden-cost gap"
+    },
+    {
+      "field_id": "E1",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "cost_savings_band",
+      "question": "Realised cost savings from AI in the reporting year",
+      "answer_type_and_options": "Single choice: No savings; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not measured; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Gasim cost_savings; Athena expected cost savings"
+    },
+    {
+      "field_id": "E2",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "revenue_impact_band",
+      "question": "Realised revenue impact of AI in the reporting year",
+      "answer_type_and_options": "Single choice: Revenue decreased; No change; Less than 10,000 increase; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not measured; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Gasim revenue_impact; Athena expected revenue impact"
+    },
+    {
+      "field_id": "E3",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "productivity_change_band",
+      "question": "Change in productivity attributed to AI",
+      "answer_type_and_options": "Single choice: Large decrease; Decrease; No change; Small increase; Moderate increase; Large increase; Not measured; Not sure",
+      "required": "No",
+      "source_or_mapping": "Gasim productivity_gain"
+    },
+    {
+      "field_id": "E4",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "automation_rate_band",
+      "question": "Share of routine tasks now automated with AI",
+      "answer_type_and_options": "Single choice: None; Under 10%; 10% to 24%; 25% to 49%; 50% to 74%; 75% or more; Not sure",
+      "required": "No",
+      "source_or_mapping": "Gasim automation_rate"
+    },
+    {
+      "field_id": "E5",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "saved_hours_converted",
+      "question": "Were saved hours turned into realisable value (paid revenue, redeployed work or reduced cost)?",
+      "answer_type_and_options": "Single choice: Yes, most; Partly; No; Not measured; Not applicable",
+      "required": "No",
+      "source_or_mapping": "Athena template conversion of saved hours"
+    },
+    {
+      "field_id": "E6",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "net_outcome",
+      "question": "Net financial outcome of AI in the reporting year, after all AI costs",
+      "answer_type_and_options": "Single choice: Net loss; Roughly break-even; Net gain; Not measured; Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Preprint derived net return (Gasim analysis)"
+    },
+    {
+      "field_id": "E7",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "realised_roi_band",
+      "question": "Realised AI ROI so far, net of all AI costs",
+      "answer_type_and_options": "Single choice: Negative (below -25%); Negative (-25% to below 0%); About 0%; 1% to 25%; 26% to 50%; Over 50%; Not measured; Not sure",
+      "required": "No",
+      "source_or_mapping": "Preprint derived annual ROI (Gasim analysis)"
+    },
+    {
+      "field_id": "E8",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "realised_vs_expected",
+      "question": "Compared with what was expected before investing, the realised return so far is:",
+      "answer_type_and_options": "Single choice: Well below expectations; Below expectations; In line with expectations; Above expectations; Too early to tell; No expectation was set",
+      "required": "Yes",
+      "source_or_mapping": "Realised vs expected gap"
+    },
+    {
+      "field_id": "E9",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "payback_status",
+      "question": "Has the AI investment paid back yet?",
+      "answer_type_and_options": "Single choice: Yes, within 1 year; Yes, in 1 to 2 years; Yes, in 2 to 3 years; Yes, in 3 to 4 years; Not yet, still within 4 years; Not paid back after 4 years; Not measured",
+      "required": "Yes",
+      "source_or_mapping": "Athena template minimum payback; 4-year horizon"
+    },
+    {
+      "field_id": "E10",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "j_curve_dip",
+      "question": "Did returns dip after adoption (for example because of review, rework or governance costs)?",
+      "answer_type_and_options": "Single choice: Yes, a shallow dip; Yes, a deep or long dip; No dip; Too early to tell; Not sure",
+      "required": "No",
+      "source_or_mapping": "Athena J-curve / governance trough check"
+    },
+    {
+      "field_id": "E11",
+      "section": "Section E: Realised returns, productivity and payback",
+      "column": "baseline_and_actuals",
+      "question": "Was a baseline recorded before go-live, and are actual costs and returns recorded against it?",
+      "answer_type_and_options": "Single choice: Yes, both; Baseline only; Actuals only; Neither; Not sure",
+      "required": "No",
+      "source_or_mapping": "Athena template baseline and monitoring fields"
+    },
+    {
+      "field_id": "F1",
+      "section": "Section F: Abandonment, scaling back and losses",
+      "column": "abandonment_status",
+      "question": "Has your organisation paused, scaled back or stopped any AI initiative?",
+      "answer_type_and_options": "Single choice: No; Paused; Scaled back; Stopped (killed); Not sure",
+      "required": "Yes",
+      "source_or_mapping": "Abandonment gap (no official source)"
+    },
+    {
+      "field_id": "F2",
+      "section": "Section F: Abandonment, scaling back and losses",
+      "column": "abandonment_stage",
+      "question": "If yes, at what stage?",
+      "answer_type_and_options": "Single choice: Before the pilot; Pilot or proof of concept; During rollout; In production; After production had run for a year or more; Not applicable",
+      "required": "If F1 is yes",
+      "source_or_mapping": "Abandonment gap"
+    },
+    {
+      "field_id": "F3",
+      "section": "Section F: Abandonment, scaling back and losses",
+      "column": "abandonment_reason",
+      "question": "If yes, what was the main reason?",
+      "answer_type_and_options": "Single choice: Financial losses; Escalating costs; Unclear or disappointing ROI; Poor data quality; Risk, compliance or governance failure; Inaccurate or unreliable outputs; Staff resistance or lack of skills; Change in strategy or priorities; Other reason (no text); Not applicable",
+      "required": "If F1 is yes",
+      "source_or_mapping": "Abandonment gap; BTOS 'did not meet expectations'"
+    },
+    {
+      "field_id": "F4",
+      "section": "Section F: Abandonment, scaling back and losses",
+      "column": "abandonment_loss_band",
+      "question": "If yes, what was the approximate financial loss on the discontinued initiative?",
+      "answer_type_and_options": "Single choice: No financial loss; Less than 10,000; 10,000 to 49,999; 50,000 to 99,999; 100,000 to 499,999; 500,000 or more; Not measured; Not applicable",
+      "required": "If F1 is yes",
+      "source_or_mapping": "Loss-driven abandonment gap"
+    },
+    {
+      "field_id": "F5",
+      "section": "Section F: Abandonment, scaling back and losses",
+      "column": "future_ai_plan",
+      "question": "Does your organisation plan to use AI in the next 12 months?",
+      "answer_type_and_options": "Single choice: Yes, more than now; Yes, about the same; Yes, less than now; No; Not sure",
+      "required": "No",
+      "source_or_mapping": "BTOS expected AI use"
+    },
+    {
+      "field_id": "G1",
+      "section": "Section G: Submission and anonymisation declaration",
+      "column": "declaration_no_identifiers",
+      "question": "I confirm that I have not entered any personal data, organisation name or other identifying information.",
+      "answer_type_and_options": "Tick box",
+      "required": "Yes",
+      "source_or_mapping": "Anonymisation protocol"
+    },
+    {
+      "field_id": "G2",
+      "section": "Section G: Submission and anonymisation declaration",
+      "column": "declaration_open_release",
+      "question": "I agree that my anonymised, banded answers may be checked, grouped and published as part of the open Anonymous Global AI ROI Dataset on Orchid Labs GitHub and Zenodo.",
+      "answer_type_and_options": "Tick box",
+      "required": "Yes",
+      "source_or_mapping": "Open release consent"
+    },
+    {
+      "field_id": "G3",
+      "section": "Section G: Submission and anonymisation declaration",
+      "column": "declaration_licence",
+      "question": "I understand that published records are released under an open data licence for research and reuse.",
+      "answer_type_and_options": "Tick box",
+      "required": "Yes",
+      "source_or_mapping": "Licence: CC BY 4.0 (Orchid Labs Ltd and Athena AI Risk)"
+    }
+  ]
+}
