@@ -18,7 +18,7 @@ Official statistics largely measure whether organisations have used AI. They do 
 CC BY 4.0. You may use, share and adapt the data provided you credit Orchid Labs Ltd and Athena AI Risk.
 
 ## Citation
-Orchid Labs Ltd and Athena AI Risk. Anonymous Global AI ROI Dataset (v0.1). Zenodo. [DOI to be inserted]
+Orchid Labs Ltd and Athena AI Risk. Anonymous Global AI ROI Dataset (v0.1). Zenodo. [https://doi.org/10.5281/zenodo.25702214 and https://doi.org/10.5281/zenodo.25702214]
 
 ## Status
 v0.1 — schema and protocol only. Live intake form not yet open.
